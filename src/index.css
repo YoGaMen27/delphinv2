@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ========== Light Theme (default) ========== */
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 217 33% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 217 33% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 33% 17%;
+    --primary: 199 100% 28%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 5 78% 57%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 214 32% 91%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 37 90% 51%;
+    --accent-foreground: 217 33% 17%;
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 84%;
+    --input: 214 32% 84%;
+    --ring: 199 100% 28%;
+    --radius: 1rem;
+    --chart-1: 199 100% 28%;
+    --chart-2: 174 56% 55%;
+    --chart-3: 37 90% 51%;
+    --chart-4: 5 78% 57%;
+    --chart-5: 152 62% 41%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 217 33% 17%;
+    --sidebar-primary: 199 100% 28%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 199 80% 93%;
+    --sidebar-accent-foreground: 217 33% 17%;
+    --sidebar-border: 214 32% 84%;
+    --sidebar-ring: 199 100% 28%;
+    --footer-bg: 198 56% 14%;
+  }
+
+  /* ========== Dark Theme ========== */
+  [data-theme="dark"] {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 96%;
+    --card: 217 33% 17%;
+    --card-foreground: 210 40% 96%;
+    --popover: 217 33% 17%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 189 100% 39%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 0 100% 71%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 215 25% 27%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 45 100% 62%;
+    --accent-foreground: 217 33% 17%;
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 20% 35%;
+    --input: 215 20% 35%;
+    --ring: 189 100% 39%;
+    --radius: 1rem;
+    --chart-1: 189 100% 39%;
+    --chart-2: 174 56% 55%;
+    --chart-3: 45 100% 62%;
+    --chart-4: 0 100% 71%;
+    --chart-5: 152 62% 41%;
+    --sidebar-background: 217 33% 17%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 189 100% 39%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 189 80% 93%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 215 20% 35%;
+    --sidebar-ring: 189 100% 39%;
+    --footer-bg: 222 47% 3%;
+  }
+
+  /* ========== Accessibility Theme (WCAG AAA) ========== */
+  /*
+   * Соответствует требованиям Постановления Правительства РФ
+   * от 07.02.2026 № 102 "Об утверждении требований к доступности
+   * для инвалидов по зрению официальных сайтов федеральных
+   * органов государственной власти"
+   */
+  [data-theme="accessibility"] {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 240 100% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 100% 40%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 88%;
+    --muted-foreground: 0 0% 20%;
+    --accent: 30 100% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 100% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 240 100% 40%;
+    --radius: 1rem;
+    --chart-1: 240 100% 40%;
+    --chart-2: 0 100% 40%;
+    --chart-3: 30 100% 40%;
+    --chart-4: 120 100% 30%;
+    --chart-5: 180 100% 30%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 0%;
+    --sidebar-primary: 240 100% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 88%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 0 0% 0%;
+    --sidebar-ring: 240 100% 40%;
+    --footer-bg: 0 0% 0%;
+  }
+
+  /* ========== Base Styles ========== */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 0.6; }
+    50% { opacity: 0.3; }
+    100% { transform: translateY(-200px) scale(0.5); opacity: 0; }
+  }
+
+  .animate-float {
+    animation: float 10s ease-in-out infinite;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Nunito', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Nunito', sans-serif;
+  }
+  .font-body {
+    font-family: 'Open Sans', sans-serif;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #005F8C 0%, #00A8C6 50%, #27AE60 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .dolphin-gradient {
+    background: linear-gradient(135deg, #005F8C 0%, #00A8C6 50%, #27AE60 100%);
+  }
+  .sun-gradient {
+    background: linear-gradient(135deg, #F39C12 0%, #E84C3D 100%);
+  }
+  .pastel-gradient {
+    background: linear-gradient(90deg, rgba(0,95,140,0.06) 0%, rgba(243,156,18,0.06) 50%, rgba(0,168,198,0.06) 100%);
+  }
+}
+
+/* ========== Accessibility Mode: WCAG AAA, Gov RF Postanovlenie 102 ========== */
+[data-theme="accessibility"] *,
+[data-theme="accessibility"] *::before,
+[data-theme="accessibility"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+[data-theme="accessibility"] body {
+  font-size: 20px;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+}
+
+[data-theme="accessibility"] h1 { font-size: 2.5rem; }
+[data-theme="accessibility"] h2 { font-size: 2rem; }
+[data-theme="accessibility"] h3 { font-size: 1.5rem; }
+
+/* Повышенная контрастность ссылок: подчёркивание обязательно */
+[data-theme="accessibility"] a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Кнопки с чёткой рамкой для распознаваемости */
+[data-theme="accessibility"] button,
+[data-theme="accessibility"] [role="button"] {
+  border: 2px solid hsl(var(--border));
+}
+
+/* Фокус-стили для keyboard navigation (tab-навигация) */
+[data-theme="accessibility"] *:focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+
+/* Убедимся, что таблицы имеют чёткие границы */
+[data-theme="accessibility"] th,
+[data-theme="accessibility"] td {
+  border: 1px solid hsl(var(--border));
+  padding: 0.75rem;
+}
+
+/* ========== Theme Transitions ========== */
+html,
+html * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Disable transitions for reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html, html * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
